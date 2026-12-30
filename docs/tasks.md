@@ -8,8 +8,8 @@ At the end of each stage, write half a page in `docs/decisions/`.
 
 ## Stage 1: a first review in the terminal
 
-- [ ] Create the public GitHub repo. Check: `.env` is ignored by Git
-- [ ] Write down the free daily and per-minute limits for each model, from AI Studio. Check: they are in the model table in `architecture.md`
+- [x] Create the public GitHub repo. Check: `.env` is ignored by Git
+- [x] Write down the free daily and per-minute limits for each model, from AI Studio. Check: they are in the model table in `architecture.md`
 - [ ] Read `reviewer/llm.py`. Check: you can explain every line
 - [ ] Run `python first_eval.py`. Check: bugs found out of 5, and false alarms out of 5, are written down
 - [ ] Write `reviewer/github.py` to fetch a real public PR by link. Check: it handles more than one page of files

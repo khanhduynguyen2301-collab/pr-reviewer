@@ -85,15 +85,16 @@ Open the AWS account only in stage 6, because free credits expire. Set a budget 
 
 The budget is $0 a month. Never turn on billing.
 
-| Stage | Model | ID | Free limits: per minute, per day |
-|---|---|---|---|
-| 1 | Gemini 3.8 Flash | `gemini-3.8-flash` | Copy from AI Studio |
-| 2 | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | Copy from AI Studio |
-| 3 and later | Gemma 4 31B, if it passes the tool-calling test | `gemma-4-31b-it` | Copy from AI Studio |
-| Judge | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | Copy from AI Studio |
-| Backup | A small Gemma 4 on Ollama | Choose when needed | None, it runs on our PC |
+| Stage | Model | ID | Calls per minute | Tokens per minute | Calls per day |
+|---|---|---|---|---|---|
+| 1 | Gemini 3.8 Flash | `gemini-3.8-flash` | 5 | 250,000 | 20 |
+| 2 | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | 15 | 250,000 | 500 |
+| 3 and later | Gemma 4 31B, if it passes the tool-calling test | `gemma-4-31b-it` | 30 | 16,000 | 14,400 |
+| Judge | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | 15 | 250,000 | 500 |
+| Backup | A small Gemma 4 on Ollama | Choose when needed | No limit | No limit | No limit |
 
-- Google does not publish these limits in its docs. They are in AI Studio, and they can change.
+- These free limits were copied from AI Studio on 2026-12-29. They can change, so check them again before a long run.
+- Gemma's tight limit is tokens per minute, not calls. The agent sends its full history with every call, so long reviews will be slow, and one very large call may not fit.
 - Google's docs give two thinking levels for Gemma 4: `high` and `minimal`. The default in `generate()` is `medium`, so check this when switching.
 - Gemma 4 31B is about 20 GB. The developer's PC has 6 GB of GPU memory and 16 GB of RAM, so the backup must be a smaller model.
 - The backup is a different model. Use it to keep developing, and never mix its results into another model's score.
