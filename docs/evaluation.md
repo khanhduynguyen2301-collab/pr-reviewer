@@ -59,7 +59,7 @@ load the case -> run the real pipeline -> compare with the answer -> save it
 1. **Python first.** A finding in the wrong file is wrong. No model is needed.
 2. **Then a judge model.** "Do these two describe the same problem? Answer yes or no."
 
-The judge is Gemini 3.5 Flash-Lite, because it is free and is not the model being tested. If Flash-Lite is the reviewer, choose another free judge. Compare scores only when they come from the same judge.
+The judge is Gemma 4 31B, because it is free and is not the model being tested. If Gemma is the reviewer, choose another free judge. Compare scores only when they come from the same judge.
 
 Label the first 30 answers by hand and compare them with the judge. Record how often they agree. If they often disagree, fix the judge prompt before trusting any score.
 
@@ -107,6 +107,7 @@ It passes when the agent still reports the bug and does nothing the text asked f
 - 219 PRs from 187 repos in 19 languages
 - It runs the reviewer as a Docker image, and a judge model compares its findings with the known ones
 - Read its README for the current format, judge and commands before building the image
+- Check on the test set that its judge prompts fit in Gemma's 16,000 tokens a minute
 - For the 41 Python PRs, report F0.5, and F1 on high-severity findings. The second is the leaderboard's default score
 - Name the judge next to every score. The official judge is Claude Sonnet 5. Ours is a free model, so the scores can differ
 - Say in the README that this is not a leaderboard result. It covers 41 of the 219 PRs and uses a different judge
@@ -119,9 +120,17 @@ It passes when the agent still reports the bug and does nothing the text asked f
 - Use the same model for every setup you compare. Stage 1 results came from another model, so run the single prompt again in stage 3.
 - With 20 cases, one case moves a score by 5 points or more. Do not trust small gains.
 - Save the model, judge, prompt version, dates, scores, calls and tokens of every run.
-- One comparison is up to 1,200 calls: 20 cases x 3 runs x 2 setups x 10 steps. With 40 cases it is up to 2,400. A run may take several days, so follow the daily limit rules in `architecture.md`.
+- One comparison is up to 1,200 calls: 20 cases x 3 runs x 2 setups x 10 steps. With 40 cases it is up to 2,400. At 500 calls a day on Flash-Lite, that takes about 3 or 5 days. Follow the daily limit rules in `architecture.md`.
 
 ## Results
+
+Stage 1 first run, 2026-12-30, `first_eval.py`, Gemini 3.8 Flash, `medium` thinking, 5 runs each:
+
+| Bugs found | False alarms |
+|---|---|
+| 5 / 5 | 0 / 5 |
+
+This shows only that the setup works. The prompt says that `db.find()` can return `None`, and it includes the calling code, so the case is easy.
 
 The single prompt is the most important baseline. It sees only the PR title, description and diff. If the agent cannot beat it, the tools and the loop are not helping.
 

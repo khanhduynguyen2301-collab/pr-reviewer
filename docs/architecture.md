@@ -69,7 +69,7 @@ Rules:
 |---|---|---|
 | Core | Python, pytest | 1 |
 | Model | Free models through `generate()`, see Models | 1 |
-| GitHub | REST API | 1 |
+| GitHub | REST API, through `httpx` | 1 |
 | Tests on every push | GitHub Actions | 2 |
 | Tracing | Langfuse | 3 |
 | Eval | Own cases, ReviewBench, Docker | 3 |
@@ -85,16 +85,17 @@ Open the AWS account only in stage 6, because free credits expire. Set a budget 
 
 The budget is $0 a month. Never turn on billing.
 
-| Stage | Model | ID | Free limits: per minute, per day |
-|---|---|---|---|
-| 1 | Gemini 3.8 Flash | `gemini-3.8-flash` | Copy from AI Studio |
-| 2 | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | Copy from AI Studio |
-| 3 and later | Gemma 4 31B, if it passes the tool-calling test | `gemma-4-31b-it` | Copy from AI Studio |
-| Judge | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | Copy from AI Studio |
-| Backup | A small Gemma 4 on Ollama | Choose when needed | None, it runs on our PC |
+| Stage | Model | ID | Calls per minute | Tokens per minute | Calls per day |
+|---|---|---|---|---|---|
+| 1 | Gemini 3.8 Flash | `gemini-3.8-flash` | 5 | 250,000 | 20 |
+| 2 and later | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | 15 | 250,000 | 500 |
+| Judge, from stage 3 | Gemma 4 31B | `gemma-4-31b-it` | 30 | 16,000 | 14,400 |
+| Backup | A small Gemma 4 on Ollama | Choose when needed | No limit | No limit | No limit |
 
-- Google does not publish these limits in its docs. They are in AI Studio, and they can change.
-- Google's docs give two thinking levels for Gemma 4: `high` and `minimal`. The default in `generate()` is `medium`, so check this when switching.
+- These free limits were copied from AI Studio on 2026-12-29. They can change, so check them again before a long run.
+- Flash-Lite runs the agent because the agent sends its full history with every call. Gemma's 16,000 tokens a minute may be too small for that.
+- Gemma is the judge because the judge's prompts are short, and it has its own daily limit.
+- Google's docs give two thinking levels for Gemma 4: `high` and `minimal`. The default in `generate()` is `medium`, so check this when adding the judge.
 - Gemma 4 31B is about 20 GB. The developer's PC has 6 GB of GPU memory and 16 GB of RAM, so the backup must be a smaller model.
 - The backup is a different model. Use it to keep developing, and never mix its results into another model's score.
 

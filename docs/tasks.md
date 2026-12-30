@@ -8,11 +8,11 @@ At the end of each stage, write half a page in `docs/decisions/`.
 
 ## Stage 1: a first review in the terminal
 
-- [ ] Create the public GitHub repo. Check: `.env` is ignored by Git
-- [ ] Write down the free daily and per-minute limits for each model, from AI Studio. Check: they are in the model table in `architecture.md`
-- [ ] Read `reviewer/llm.py`. Check: you can explain every line
-- [ ] Run `python first_eval.py`. Check: bugs found out of 5, and false alarms out of 5, are written down
-- [ ] Write `reviewer/github.py` to fetch a real public PR by link. Check: it handles more than one page of files
+- [x] Create the public GitHub repo. Check: `.env` is ignored by Git
+- [x] Write down the free daily and per-minute limits for each model, from AI Studio. Check: they are in the model table in `architecture.md`
+- [x] Read `reviewer/llm.py`. Check: you can explain every line
+- [x] Run `python first_eval.py`. Check: bugs found out of 5, and false alarms out of 5, are written down
+- [x] Write `reviewer/github.py` to fetch a real public PR by link. Check: it handles more than one page of files
 - [ ] Review that PR. Check: `python review.py <PR link>` prints a review
 
 ## Stage 2: the agent
@@ -28,12 +28,11 @@ At the end of each stage, write half a page in `docs/decisions/`.
 
 ## Stage 3: a baseline score
 
-- [ ] Test tool calling on Gemma 4 31B, with 10 short agent runs. Check: at least 9 of 10 make valid tool calls and submit. If not, stay on Flash-Lite
 - [ ] Add Langfuse. Check: the review still works with a wrong Langfuse key
 - [ ] Write 20 own cases: 10 with one bug, 10 clean. Check: they follow the split in `evaluation.md`
 - [ ] Write `run_eval.py`. Check: it prints precision, recall, F0.5, F1, clean PR alarms, high-severity recall, calls and tokens
 - [ ] Make `run_eval.py` stop at the daily limit and continue the next day. Check: a test with a fake limit stops, continues, and repeats no finished case
-- [ ] Label 30 judge answers by hand. Check: the agreement is recorded
+- [ ] Label 30 answers from the Gemma judge by hand. Check: the agreement is recorded
 - [ ] Run two baselines on the own cases: Ruff only, and the stage 1 single prompt with only the diff. Check: both are in the results table, and the single prompt uses the same model as the agent
 - [ ] Run the agent 3 times. Check: it is compared with the single prompt
 - [ ] Read every failure, group them, and fix the biggest group
@@ -55,7 +54,7 @@ At the end of each stage, write half a page in `docs/decisions/`.
 - [ ] Add static analysis, new warnings only. Check: score before and after
 - [ ] Add CI results. Check: score before and after
 - [ ] Add the verifier. Check: score and calls before and after
-- [ ] Compare 3 free models on the own cases, and choose one
+- [ ] Compare Flash-Lite with 2 other free models on the own cases, and choose one. First test each model's tool calling with 10 short runs. Check: at least 9 of 10 work, or the model is left out
 
 ## Stage 6: live
 
