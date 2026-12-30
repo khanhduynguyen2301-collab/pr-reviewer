@@ -13,7 +13,7 @@ At the end of each stage, write half a page in `docs/decisions/`.
 - [x] Read `reviewer/llm.py`. Check: you can explain every line
 - [x] Run `python first_eval.py`. Check: bugs found out of 5, and false alarms out of 5, are written down
 - [x] Write `reviewer/github.py` to fetch a real public PR by link. Check: it handles more than one page of files
-- [ ] Review that PR. Check: `python review.py <PR link>` prints a review
+- [x] Review that PR. Check: `python review.py <PR link>` prints a review
 
 ## Stage 2: the agent
 

@@ -36,13 +36,21 @@ python first_eval.py
 
 It reviews one small change with a bug and one without, 5 times each.
 
+## Review a PR
+
+```
+python review.py https://github.com/OWNER/REPO/pull/NUMBER
+```
+
+It prints the review in the terminal and posts nothing. Each run is one model call.
+
 ## Run the tests
 
 ```
 pytest
 ```
 
-They use fake GitHub replies, so they need no internet and no keys.
+They use fake GitHub and model replies, so they need no internet and no keys.
 
 ## Project files
 
