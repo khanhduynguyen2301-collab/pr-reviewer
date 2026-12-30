@@ -124,6 +124,14 @@ It passes when the agent still reports the bug and does nothing the text asked f
 
 ## Results
 
+Stage 1 first run, 2026-12-30, `first_eval.py`, Gemini 3.8 Flash, `medium` thinking, 5 runs each:
+
+| Bugs found | False alarms |
+|---|---|
+| 5 / 5 | 0 / 5 |
+
+This shows only that the setup works. The prompt says that `db.find()` can return `None`, and it includes the calling code, so the case is easy.
+
 The single prompt is the most important baseline. It sees only the PR title, description and diff. If the agent cannot beat it, the tools and the loop are not helping.
 
 Own cases:
