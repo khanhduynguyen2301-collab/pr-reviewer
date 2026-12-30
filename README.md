@@ -11,7 +11,7 @@ Stage 1 of 7: a first review in the terminal.
 ## Set up
 
 ```
-pip install "google-genai>=2.3.0" pytest
+pip install "google-genai>=2.3.0" "httpx>=0.28" pytest
 ```
 
 Set your key in the terminal. Never commit it.
@@ -35,6 +35,14 @@ python first_eval.py
 ```
 
 It reviews one small change with a bug and one without, 5 times each.
+
+## Run the tests
+
+```
+pytest
+```
+
+They use fake GitHub replies, so they need no internet and no keys.
 
 ## Project files
 

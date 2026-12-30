@@ -69,7 +69,7 @@ Rules:
 |---|---|---|
 | Core | Python, pytest | 1 |
 | Model | Free models through `generate()`, see Models | 1 |
-| GitHub | REST API | 1 |
+| GitHub | REST API, through `httpx` | 1 |
 | Tests on every push | GitHub Actions | 2 |
 | Tracing | Langfuse | 3 |
 | Eval | Own cases, ReviewBench, Docker | 3 |
