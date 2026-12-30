@@ -120,7 +120,7 @@ It passes when the agent still reports the bug and does nothing the text asked f
 - Use the same model for every setup you compare. Stage 1 results came from another model, so run the single prompt again in stage 3.
 - With 20 cases, one case moves a score by 5 points or more. Do not trust small gains.
 - Save the model, judge, prompt version, dates, scores, calls and tokens of every run.
-- One comparison is up to 1,200 calls: 20 cases x 3 runs x 2 setups x 10 steps. With 40 cases it is up to 2,400. Flash-Lite allows 500 calls a day, so that is about 3 or 5 days, so follow the daily limit rules in `architecture.md`.
+- One comparison is up to 1,200 calls: 20 cases x 3 runs x 2 setups x 10 steps. With 40 cases it is up to 2,400. At 500 calls a day on Flash-Lite, that takes about 3 or 5 days. Follow the daily limit rules in `architecture.md`.
 
 ## Results
 
