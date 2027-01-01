@@ -41,6 +41,8 @@ def generate(
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise SystemExit("GEMINI_API_KEY is not set. See README.md.")
+    if not key.isprintable() or " " in key:
+        raise SystemExit("GEMINI_API_KEY has a hidden character or a space. Paste it again.")
 
     request: dict[str, Any] = {
         "model": MODEL,

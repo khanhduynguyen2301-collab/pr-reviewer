@@ -147,6 +147,16 @@ def test_google_library_can_really_send_the_request(monkeypatch):
     assert received[0]["store"] is False
 
 
+@pytest.mark.parametrize("key", ["\x16", "abc\x16", "abc def", "abc\n"])
+def test_stops_when_the_key_was_pasted_badly_and_never_shows_it(model, monkeypatch, key):
+    monkeypatch.setenv("GEMINI_API_KEY", key)
+
+    with pytest.raises(SystemExit, match="hidden character or a space") as error:
+        generate("Review this")
+    assert key not in str(error.value)
+    assert model.sent == []
+
+
 def test_stops_when_the_key_is_missing(model, monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY")
 
