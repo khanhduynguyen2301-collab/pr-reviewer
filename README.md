@@ -44,6 +44,16 @@ python review.py https://github.com/OWNER/REPO/pull/NUMBER
 
 It prints the review in the terminal and posts nothing. Each run is one model call.
 
+## Check tool calling
+
+```
+python first_tool_call.py
+```
+
+It makes two model calls, and shows whether the model can call a tool and use the result.
+
+The model is Gemini 3.5 Flash-Lite. Set `MODEL` in the terminal to use another one.
+
 ## Run the tests
 
 ```

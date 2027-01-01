@@ -38,6 +38,7 @@ The webhook checks GitHub's signature, saves a job and answers at once. A review
 pr-reviewer/
 ├── review.py               stage 1: python review.py <PR link>
 ├── first_eval.py           stage 1: ten quick runs
+├── first_tool_call.py      stage 2: one real tool call, run by hand
 ├── reviewer/
 │   ├── llm.py              stage 1: generate(), the only file that calls the model
 │   ├── github.py           stage 1: fetch the PR, later post the review

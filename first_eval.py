@@ -41,7 +41,7 @@ def main():
     for name, diff in [("BUG", BUG), ("CLEAN", CLEAN)]:
         for run in range(1, RUNS + 1):
             print(f"\n===== {name} run {run} =====")
-            print(generate(PROMPT + diff))
+            print(generate(PROMPT + diff).text)
             time.sleep(PAUSE)
 
     print("\nCount by hand:")

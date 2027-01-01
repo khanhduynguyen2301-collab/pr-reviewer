@@ -4,6 +4,7 @@ import pytest
 
 import review
 from reviewer.github import ChangedFile, GitHubError, PullRequest
+from reviewer.llm import ModelError, Reply
 
 LINK = "https://github.com/octo/demo/pull/7"
 
@@ -32,7 +33,7 @@ def prompts(monkeypatch):
 
     def fake_generate(prompt):
         sent.append(prompt)
-        return "NO BUGS."
+        return Reply(text="NO BUGS.", tool_calls=(), steps=(), input_tokens=0)
 
     monkeypatch.setattr(review, "generate", fake_generate)
     return sent
@@ -105,6 +106,17 @@ def test_shows_a_short_message_when_the_pr_cannot_be_fetched(monkeypatch, capsys
     assert review.main([LINK]) == 1
     assert str(error) in capsys.readouterr().err
     assert prompts == []
+
+
+def test_shows_a_short_message_when_the_model_does_not_finish(monkeypatch, capsys):
+    def fail(prompt):
+        raise ModelError("The model did not finish")
+
+    use_pr(monkeypatch, make_pr([make_file("a.py")]))
+    monkeypatch.setattr(review, "generate", fail)
+
+    assert review.main([LINK]) == 1
+    assert "did not finish" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("arguments", [[], ["one", "two"]])
