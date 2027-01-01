@@ -4,7 +4,7 @@ import sys
 from collections.abc import Iterable, Sequence
 
 from reviewer.github import ChangedFile, GitHubError, PullRequest, fetch_pull_request
-from reviewer.llm import generate
+from reviewer.llm import ModelError, generate
 
 MAX_DIFF_CHARS = 300_000  # very roughly 100,000 tokens, under the limit of 250,000 a minute
 
@@ -46,7 +46,7 @@ def list_not_reviewed(pr: PullRequest, left_out: Iterable[str]) -> list[str]:
 
 
 def main(arguments: Sequence[str]) -> int:
-    """Return the exit code: 0 worked, 1 could not fetch the PR, 2 wrong use."""
+    """Return the exit code: 0 worked, 1 GitHub or the model failed, 2 wrong use."""
     if len(arguments) != 1:
         print("Use: python review.py <PR link>", file=sys.stderr)
         return 2
@@ -59,7 +59,11 @@ def main(arguments: Sequence[str]) -> int:
     files, left_out = choose_files(pr.files)
     print(f"{pr.owner}/{pr.repo}#{pr.number}: {pr.title}")
     print(f"Files reviewed: {len(files)}\n")
-    print(generate(build_prompt(pr, files)) if files else "Nothing to review.")
+    try:
+        print(generate(build_prompt(pr, files)).text if files else "Nothing to review.")
+    except ModelError as error:
+        print(error, file=sys.stderr)
+        return 1
 
     not_reviewed = list_not_reviewed(pr, left_out)
     if not_reviewed:
