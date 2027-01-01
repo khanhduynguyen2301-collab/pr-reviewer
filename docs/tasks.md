@@ -17,7 +17,7 @@ At the end of each stage, write half a page in `docs/decisions/`.
 
 ## Stage 2: the agent
 
-- [ ] Switch to Flash-Lite, and make `generate()` return tool calls. Check: one real tool call works
+- [x] Switch to Flash-Lite, and make `generate()` return tool calls. Check: one real tool call works
 - [ ] Download the code at the PR's commit into `workspace/`. Nothing in it is run
 - [ ] Write `read_file`. Check: tests for a normal file, a missing file, and `../../.env`
 - [ ] Write `search_code`. Check: tests for matches, no matches, and too many matches
